@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koi Previews</title>
+  <style>
+    :root { --bg: #0e1a22; --panel: #13242f; --ink: #e8f4f6; --muted: #9db8c0; --accent: #ffcf3d; --line: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 'Segoe UI', system-ui, sans-serif; }
+    header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+    header h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 600; }
+    button { font: inherit; color: var(--ink); background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+    button.on { background: var(--accent); color: #1b1400; border-color: var(--accent); font-weight: 600; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 16px; }
+    .row span.lbl { color: var(--muted); margin-right: 4px; min-width: 44px; }
+    #water { display: block; width: 100%; height: calc(100vh - 230px); min-height: 320px; cursor: crosshair; }
+    #sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; padding: 4px 16px; }
+    #sliders label { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    #sliders input { width: 100%; accent-color: var(--accent); }
+    #sliders em { font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+    #readout { color: var(--muted); font-size: 12px; flex: 1; }
+    #note { color: var(--muted); padding: 0 16px 8px; }
+    #tab-game { padding: 12px 16px 24px; max-width: 1200px; }
+    #plan { width: 100%; display: block; border-radius: 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .card b { color: var(--accent); }
+    .card p { margin: 4px 0 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Koi previews</h1>
+    <button data-tab="water" class="on">Water</button>
+    <button data-tab="game">Game plan</button>
+  </header>
+
+  <section id="tab-water">
+    <div class="row"><span class="lbl">Preset</span>
+      <button data-preset="moonlit">Moonlit depths</button>
+      <button data-preset="biolum">Bioluminescent</button><button data-preset="twilight">Twilight</button>
+    </div>
+    <div class="row"><span class="lbl">Lily pads</span>
+      <button data-pads="pixel" class="on">Pixel</button><button data-pads="painted">Painted</button><button data-pads="none">None</button>
+    </div>
+    <div id="sliders"></div>
+    <div class="row"><span id="readout"></span><button id="copy">Copy</button></div>
+    <div id="note"></div>
+    <canvas id="water" title="Click anywhere to make a ripple"></canvas>
+  </section>
+
+  <section id="tab-game" hidden>
+    <p style="margin:0 0 8px;color:var(--muted)">Each row is drawn to scale for that zone:
+      <b style="color:#fff">white</b> prey · <b style="color:#ffcf3d">gold</b> you · <b style="color:#ff7f70">red</b> hunters · <b style="color:#c98">dark</b> boss.
+      Side views for clarity; in the game everything is seen from above, in pixel art like the koi.</p>
+    <canvas id="plan"></canvas>
+    <div class="cards">
+      <div class="card"><b>Dive deeper</b><p>Beat a zone's boss and you dive: the camera zooms out 4x, so you're small again among bigger creatures, and the water gets deeper and darker.</p></div>
+      <div class="card"><b>Bosses</b><p>Too big to swallow. Each one charges with a warning; dodge, then bite it while it's tired. 4–6 bites wins. Health bar on screen.</p></div>
+      <div class="card"><b>Length</b><p>7 zones × (3 levels + boss) = 28 stages, about 25 minutes for a full run. Continue from the last zone you reached.</p></div>
+      <div class="card"><b>Fair</b><p>Hunters stay 1.15–1.45x your size and rest after chasing. A short blink of safety after a hit. Lives: start 3, +1 per level, max 5.</p></div>
+      <div class="card"><b>Extras</b><p>Power-ups: speed bubble, shell shield, food magnet. Schools of small fish for combo points. Best score and deepest zone saved.</p></div>
+      <div class="card"><b>Screen</b><p>Tray lists each monitor by name and size (Screen 1 main, Screen 2…) plus "All screens", so you can always pick the second monitor.</p></div>
+    </div>
+  </section>
+
+  <script src="../scene.js"></script>
+  <script src="../fish.js"></script>
+  <script src="../water.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "name": "koi",
+  "productName": "Koi",
+  "version": "0.4.0",
+  "description": "A pixel koi pond that lives on your Windows desktop.",
+  "main": "main.js",
+  "author": "sliver301",
+  "repository": { "type": "git", "url": "https://github.com/sliver301/koi-pond.git" },
+  "homepage": "https://github.com/sliver301/koi-pond#readme",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "node tools/make-icons.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:arm64": "electron-builder --win nsis --arm64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.koi.koi",
+    "productName": "Koi",
+    "copyright": "Koi",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/koi.ico",
+      "executableName": "Koi"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Koi",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/koi.ico",
+      "uninstallerIcon": "assets/koi.ico",
+      "uninstallDisplayName": "Koi",
+      "include": "build/installer.nsh",
+      "artifactName": "Koi-Setup-${version}.exe"
+    }
+  }
+}

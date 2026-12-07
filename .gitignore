@@ -1,0 +1,6 @@
+node_modules/
+dist/
+_downloads/
+*.rar
+previews/koi-preview.html
+*.log
